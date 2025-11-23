@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Força o navegador a renderizar controles em modo claro -->
+    <meta name="color-scheme" content="light">
+    
     <title>Família Kanban</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -16,6 +19,86 @@
         }
       }
     </script>
+    <style>
+      /* Global Input Reset for Consistency on ALL Devices (iOS, Android, Desktop) */
+      
+      /* Target all text-based inputs, textareas and selects specifically */
+      input[type="text"],
+      input[type="password"],
+      input[type="email"],
+      input[type="number"],
+      input[type="search"],
+      input[type="tel"],
+      input[type="url"],
+      textarea,
+      select {
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        appearance: none !important;
+        
+        /* Force White Background and Pure Black Text */
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        
+        /* Explicit Border to ensure visibility on white backgrounds */
+        border: 1px solid #d1d5db !important; /* Tailwind gray-300 */
+        
+        /* Reset opacity for iOS disabled state */
+        opacity: 1 !important; 
+      }
+
+      /* Fix for iOS inner shadow on inputs which makes them look dirty/dark */
+      input[type="text"],
+      input[type="password"],
+      input[type="email"],
+      input[type="number"],
+      textarea {
+        -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+        background-clip: padding-box;
+      }
+
+      /* Focus state overrides to maintain white background/black text when typing */
+      input:focus, textarea:focus, select:focus {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border-color: #3b82f6 !important; /* Blue-500 focus ring */
+        outline: none !important;
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5) !important;
+      }
+
+      /* Fix Autocomplete Background in Webkit (Chrome/Safari) */
+      /* This creates a persistent white box shadow to hide the yellow/blue browser autofill background */
+      input:-webkit-autofill,
+      input:-webkit-autofill:hover, 
+      input:-webkit-autofill:focus, 
+      textarea:-webkit-autofill,
+      textarea:-webkit-autofill:hover,
+      textarea:-webkit-autofill:focus,
+      select:-webkit-autofill,
+      select:-webkit-autofill:hover,
+      select:-webkit-autofill:focus {
+        -webkit-text-fill-color: #000000 !important;
+        -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+        transition: background-color 5000s ease-in-out 0s;
+        background-color: #ffffff !important;
+      }
+
+      /* Ensure placeholders are visible but distinct from main text */
+      ::placeholder {
+        color: #6b7280 !important; /* gray-500 */
+        opacity: 1 !important; /* Firefox */
+        -webkit-text-fill-color: #6b7280 !important;
+      }
+
+      /* Specific Select arrow fix for iOS/Safari to replace native arrow with a consistent SVG */
+      select {
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E") !important;
+        background-position: right 0.5rem center !important;
+        background-repeat: no-repeat !important;
+        background-size: 1.5em 1.5em !important;
+        padding-right: 2.5rem !important;
+      }
+    </style>
   <script type="importmap">
 {
   "imports": {
@@ -23,7 +106,8 @@
     "react/": "https://aistudiocdn.com/react@^19.2.0/",
     "react": "https://aistudiocdn.com/react@^19.2.0",
     "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "@supabase/supabase-js": "https://aistudiocdn.com/@supabase/supabase-js@^2.39.3"
   }
 }
 </script>
